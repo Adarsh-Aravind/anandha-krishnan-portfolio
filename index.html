@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-look="beige">
   <head>
-    <script>// Runs in the head of every page. ?look=beige shows the white and beige version, and links keep it.
-if (/[?&]look=beige\b/.test(location.search)) {
-  document.documentElement.dataset.look = 'beige';
+    <script>// Runs in the head of every page. The site is white and beige; ?look=bright shows the earlier bright version, and links keep it.
+if (/[?&]look=bright\b/.test(location.search)) {
+  document.documentElement.dataset.look = 'bright';
   addEventListener('DOMContentLoaded', () => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#ff9dc4');
     for (const a of document.querySelectorAll('a[href]:not([href^="#"])')) {
       const u = new URL(a.getAttribute('href'), location.href);
       if (u.origin !== location.origin || /\.(pdf|txt)$/.test(u.pathname)) continue;
-      u.search = '?look=beige';
+      u.search = '?look=bright';
       a.href = u.href;
     }
   });
@@ -17,17 +18,129 @@ if (/[?&]look=beige\b/.test(location.search)) {
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Anandha Krishnan U | Marketing and operations</title>
-    <meta name="description" content="MBA student in marketing and operations from Cherthala, Kerala. Institutional outreach at Feastale, store operations at Blinkit, phone sales at Eva Mobiles." />
-    <meta name="theme-color" content="#ff9dc4" />
-    <meta property="og:type" content="website" />
+    <title>Anandha Krishnan U | Marketing and operations MBA, Kerala</title>
+    <meta name="description" content="Anandha Krishnan U (Anandhan) is an MBA student in marketing and operations from Cherthala, Kerala, with work at Feastale, Blinkit and Eva Mobiles." />
+    <meta name="theme-color" content="#fffdfa" />
+    <meta name="robots" content="max-image-preview:large" />
+    <link rel="canonical" href="https://adarsh-aravind.github.io/anandha-krishnan-portfolio/" />
+    <link rel="alternate" type="text/plain" href="https://adarsh-aravind.github.io/anandha-krishnan-portfolio/llms.txt" title="Text summary" />
+    <meta property="og:type" content="profile" />
     <meta property="og:title" content="Anandha Krishnan U" />
     <meta property="og:description" content="Marketing and operations. MBA student with work at Feastale, Blinkit and Eva Mobiles." />
     <meta property="og:url" content="https://adarsh-aravind.github.io/anandha-krishnan-portfolio/" />
     <meta property="og:image" content="https://adarsh-aravind.github.io/anandha-krishnan-portfolio/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The name Anandha Krishnan U above an open box of envelopes, badges, coins, a store bag and a phone" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ProfilePage",
+   "@id": "https://adarsh-aravind.github.io/anandha-krishnan-portfolio/#page",
+   "url": "https://adarsh-aravind.github.io/anandha-krishnan-portfolio/",
+   "name": "Anandha Krishnan U, marketing and operations portfolio",
+   "inLanguage": "en",
+   "dateModified": "2026-12-21",
+   "mainEntity": {
+    "@id": "https://adarsh-aravind.github.io/anandha-krishnan-portfolio/#anandhan"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://adarsh-aravind.github.io/anandha-krishnan-portfolio/#anandhan",
+   "name": "Anandha Krishnan U",
+   "alternateName": [
+    "Anandhan",
+    "Anandha Krishnan"
+   ],
+   "url": "https://adarsh-aravind.github.io/anandha-krishnan-portfolio/",
+   "description": "MBA student in marketing and operations at Lead College, with work at Feastale, Blinkit and Eva Mobiles.",
+   "email": "mailto:anandakrishnan6934@gmail.com",
+   "sameAs": [
+    "https://www.linkedin.com/in/anandhakrishnan-u3756"
+   ],
+   "homeLocation": {
+    "@type": "Place",
+    "name": "Cherthala, Alappuzha, Kerala",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Cherthala",
+     "addressRegion": "Kerala",
+     "addressCountry": "IN"
+    }
+   },
+   "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Lead College (Autonomous)"
+   },
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Naipunnya School of Management"
+   },
+   "knowsAbout": [
+    "Marketing",
+    "Operations",
+    "Excel",
+    "Google Apps Script",
+    "Zoho CRM",
+    "Power BI",
+    "SQL"
+   ],
+   "knowsLanguage": [
+    "Malayalam",
+    "English",
+    "Hindi",
+    "Tamil"
+   ]
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://adarsh-aravind.github.io/anandha-krishnan-portfolio/#paper",
+   "headline": "Predictive Analytics and Real-Time Campaign Optimization: From Reactive to Proactive Marketing in Volatile Markets",
+   "author": [
+    {
+     "@id": "https://adarsh-aravind.github.io/anandha-krishnan-portfolio/#anandhan"
+    },
+    {
+     "@type": "Person",
+     "name": "Aaron Joseph Shaji"
+    },
+    {
+     "@type": "Person",
+     "name": "Abel Jopaul V P"
+    },
+    {
+     "@type": "Person",
+     "name": "Mohammad Irshad V K"
+    }
+   ],
+   "datePublished": "2026-03",
+   "inLanguage": "en",
+   "pageStart": "1527",
+   "pageEnd": "1532",
+   "url": "https://adarsh-aravind.github.io/anandha-krishnan-portfolio/research/predictive-analytics-campaign-optimization.pdf",
+   "isPartOf": {
+    "@type": "PublicationIssue",
+    "issueNumber": "3",
+    "isPartOf": {
+     "@type": "PublicationVolume",
+     "volumeNumber": "6",
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "IJPREMS"
+     }
+    }
+   }
+  }
+ ]
+}
+    </script>
     <link rel="icon" href="/anandha-krishnan-portfolio/favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="/anandha-krishnan-portfolio/assets/index-DcHqdsGr.js"></script>
-    <link rel="stylesheet" crossorigin href="/anandha-krishnan-portfolio/assets/beige-D6s6mm8o.css">
+    <script type="module" crossorigin src="/anandha-krishnan-portfolio/assets/index-D_JYZnN1.js"></script>
+    <link rel="stylesheet" crossorigin href="/anandha-krishnan-portfolio/assets/beige-Dmb1Cm80.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -67,7 +180,7 @@ if (/[?&]look=beige\b/.test(location.search)) {
       <section class="hero" id="hero" data-act="hero">
         <div class="hero__load" aria-hidden="true"></div>
         <h1><span>Anandha</span> <span>Krishnan U</span></h1>
-        <img class="hero__poster" src="/anandha-krishnan-portfolio/poster.webp" alt="An open magenta box with envelopes, strategy pages, a phone and campaign badges floating out" width="1600" height="1000" loading="lazy" />
+        <img class="hero__poster" src="/anandha-krishnan-portfolio/poster.webp" alt="An open box with envelopes, strategy pages, a phone and campaign badges floating out" width="1600" height="1000" loading="lazy" />
       </section>
 
       <section class="act" id="about" data-act="open" style="--len: 1.7">
@@ -188,6 +301,16 @@ if (/[?&]look=beige\b/.test(location.search)) {
                 <li>Organised the Inter-College Management Fest (UG) and L-Fest (PG)</li>
               </ul>
             </div>
+          </div>
+          <div class="answers reveal">
+            <h3>Quick answers</h3>
+            <dl>
+              <div><dt>Who is Anandha Krishnan U?</dt><dd>Anandha Krishnan U, called Anandhan for short, is an MBA student in marketing and operations at Lead College, from Cherthala in Alappuzha, Kerala. The MBA is due to finish in June 2027.</dd></div>
+              <div><dt>What marketing experience does Anandhan have?</dt><dd>A Marketing Executive internship at Feastale Pvt Ltd from July to October 2026. It covered a segmented mail merge to about 70 institutional contacts, a five-slide pitch deck and a 14-page go-to-market strategy audit.</dd></div>
+              <div><dt>What sales and operations experience does Anandhan have?</dt><dd>An Assistant Store Manager internship at Blinkit in Goa from October to December 2025, and part-time phone sales at Eva Mobiles in Aroor from October 2024 to March 2025.</dd></div>
+              <div><dt>What has Anandhan published?</dt><dd>A paper on predictive analytics and real-time campaign optimization, written with three co-authors and published in IJPREMS, volume 6, issue 3, in March 2026.</dd></div>
+              <div><dt>How do I contact Anandhan about a job?</dt><dd>Email <a href="mailto:anandakrishnan6934@gmail.com">anandakrishnan6934@gmail.com</a> or write on <a href="https://www.linkedin.com/in/anandhakrishnan-u3756" rel="me noopener" target="_blank">LinkedIn</a>.</dd></div>
+            </dl>
           </div>
         </div>
       </section>

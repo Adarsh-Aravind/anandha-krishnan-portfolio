@@ -1,0 +1,31 @@
+# Anandha Krishnan U
+
+> Anandha Krishnan U, called Anandhan for short, is an MBA student in marketing and operations at Lead College (Autonomous), University of Calicut, from Cherthala, Alappuzha, Kerala, India. The MBA is expected to finish in June 2027.
+
+## Experience
+
+- Marketing Executive Intern, Feastale Pvt Ltd, July to October 2026. Segmented mail merge in Excel and Google Apps Script to about 70 institutional contacts, client communication and follow-up, a five-slide pitch deck, work on the Palaharappetti campaign, a 14-page go-to-market strategy audit and a 4-page strategy deck. Feastale is a direct-to-customer Kerala snacks brand.
+- Assistant Store Manager Intern, Blinkit Commerce Pvt. Ltd., Goa, October to December 2025. Daily store support across operations, logistics and customer support.
+- Sales Associate, part-time, Eva Mobiles, Aroor, October 2024 to March 2025. Customer enquiries, sales, follow-up and daily sales records.
+
+## Research
+
+- [Predictive Analytics and Real-Time Campaign Optimization: From Reactive to Proactive Marketing in Volatile Markets](https://adarsh-aravind.github.io/anandha-krishnan-portfolio/research/predictive-analytics-campaign-optimization.pdf): IJPREMS, volume 6, issue 3, March 2026, pages 1527 to 1532. Written with Aaron Joseph Shaji, Abel Jopaul V P and Dr Mohammad Irshad V K. Tested in simulated campaigns.
+- Employee work-life balance: a study on Swiggy delivery personnel.
+
+## Education
+
+- MBA, Marketing and Operations, Lead College (Autonomous), University of Calicut, June 2025 to June 2027 (expected). 80% through the first three semesters.
+- Bachelor of Business Administration, Naipunnya School of Management, August 2022 to May 2025.
+
+## Skills
+
+- Tools: Excel, Google Sheets, Google Apps Script, Zoho CRM, Zoho Books, Power BI, SQL, PowerPoint, and basic Python.
+- Languages: Malayalam (native), English (business proficient), Hindi (conversational), Tamil (basic).
+- Certificates: Product and Brand Management (NPTEL), Lean Six Sigma Operations (KPMG), Logistics and Supply Chain Management (Business Toys), Personal Finance Management (APEX Academy).
+
+## Contact
+
+- Email: anandakrishnan6934@gmail.com
+- [LinkedIn](https://www.linkedin.com/in/anandhakrishnan-u3756)
+- [Portfolio](https://adarsh-aravind.github.io/anandha-krishnan-portfolio/)
