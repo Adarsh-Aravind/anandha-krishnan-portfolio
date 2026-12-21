@@ -1,13 +1,27 @@
 <!doctype html>
 <html lang="en" class="small">
   <head>
+    <script>// Runs in the head of every page. ?look=beige shows the white and beige version, and links keep it.
+if (/[?&]look=beige\b/.test(location.search)) {
+  document.documentElement.dataset.look = 'beige';
+  addEventListener('DOMContentLoaded', () => {
+    for (const a of document.querySelectorAll('a[href]:not([href^="#"])')) {
+      const u = new URL(a.getAttribute('href'), location.href);
+      if (u.origin !== location.origin || /\.(pdf|txt)$/.test(u.pathname)) continue;
+      u.search = '?look=beige';
+      a.href = u.href;
+    }
+  });
+}
+</script>
+
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Privacy and terms | Anandha Krishnan U</title>
     <meta name="description" content="What this site does with your information, and the terms for using it." />
     <link rel="icon" href="/anandha-krishnan-portfolio/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" crossorigin href="/anandha-krishnan-portfolio/assets/styles-CEG0SvC4.css">
-    <link rel="stylesheet" crossorigin href="/anandha-krishnan-portfolio/assets/pages-xcaNcXZ4.css">
+    <link rel="stylesheet" crossorigin href="/anandha-krishnan-portfolio/assets/beige-D6s6mm8o.css">
+    <link rel="stylesheet" crossorigin href="/anandha-krishnan-portfolio/assets/pages-CB5b2q37.css">
   </head>
   <body>
     <main class="small__in">
