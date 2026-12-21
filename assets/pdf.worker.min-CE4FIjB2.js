@@ -1,0 +1,1 @@
+function e(e){return new Worker(`/anandha-krishnan-portfolio/assets/pdf.worker.min-Dv0bg9q9.js`,{name:e?.name})}export{e as default};
