@@ -23,3 +23,7 @@ Live at https://adarsh-aravind.github.io/anandha-krishnan-portfolio/, served fro
 "Send" opens the visitor's own email app with the message filled in. To have the form send by itself and show "Sent", put the address of a form service (one that accepts JSON) in `FORM_ENDPOINT` in `src/links.js`.
 
 `node scripts/check-touches.mjs` tests the sticky bar, count-up numbers, tabs, form and loading shimmers against the dev server.
+
+## Other pages
+
+`404.html` and `privacy.html` (privacy and terms) share `src/pages.css`. If the site starts collecting anything, for example through a form service, update `privacy.html` first. The folder the site is served from is set in `vite.config.js`.

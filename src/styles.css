@@ -189,6 +189,10 @@ a { color: inherit; text-decoration-thickness: 0.1em; text-underline-offset: 0.1
 .play__copy h2 { font-size: clamp(2.8rem, 7vw, 7rem); font-stretch: 75%; letter-spacing: -0.03em; line-height: 0.86; color: var(--turmeric); }
 .play__copy p { margin-top: 0.7rem; font-weight: 700; }
 .play__buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.more { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 48px; margin-left: auto; color: var(--turmeric); font-weight: 700; line-height: 1.2; text-decoration: none; }
+.more span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+.more svg { flex: none; width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+@keyframes nudge { 50% { transform: translateY(5px); } }
 .act--play .btn { background: var(--turmeric); color: var(--ink); }
 .act--play .btn--line { background: var(--white); }
 @media (hover: hover) and (pointer: fine) {
@@ -430,6 +434,7 @@ a { color: inherit; text-decoration-thickness: 0.1em; text-underline-offset: 0.1
   .tabs__list button { flex: 1 1 auto; padding-inline: 0.3rem; font-size: 1rem; }
   .play__buttons { width: 100%; }
   .play__buttons .btn { flex: 1; padding-inline: 0.7em; }
+  .more { flex: 1 0 100%; justify-content: center; margin: 0; }
 }
 @media (max-width: 860px), (max-aspect-ratio: 9/10) {
   .plan-toggle {
@@ -455,6 +460,8 @@ a { color: inherit; text-decoration-thickness: 0.1em; text-underline-offset: 0.1
 }
 @media (max-aspect-ratio: 9/10) and (max-height: 700px) {
   .copy h2 { font-size: 2rem; }
+  .play__copy h2 { font-size: 2.6rem; }
+  .play__copy p { margin-top: 0.4rem; line-height: 1.3; }
   .copy { font-size: 1rem; }
 }
 
@@ -467,6 +474,8 @@ a { color: inherit; text-decoration-thickness: 0.1em; text-underline-offset: 0.1
   .copy h2 + p { margin-top: 0.5rem; }
   .copy p + p { margin-top: 0.4rem; }
   .hero h1 { top: 4.6rem; }
+  .play__copy h2 { font-size: 2.3rem; }
+  .play__copy p { max-width: 15rem; }
   .pdf { height: calc(100dvh - 1.5rem); }
   .pdf__bar { padding-block: 0; }
   .plan a { height: 60px; }
