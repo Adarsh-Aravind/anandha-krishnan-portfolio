@@ -410,8 +410,9 @@ async function start3D() {
     if (mode === 'scroll') heroFrame(dt, now);
     if (sy > vh * 0.5) play.load();
     if (mode === 'scroll') {
-      // Wait for the camera to arrive, so a jump past this act does not set it off.
-      if (nearPlay() && Math.abs(scrollY - sy) < vh * 0.3 && play.world && !tween) {
+      // Wait for the camera to arrive, so a jump past this act does not set it off,
+      // and for the lid to finish opening, or it would stay over the box.
+      if (intro.done && nearPlay() && Math.abs(scrollY - sy) < vh * 0.3 && play.world && !tween) {
         placeCamera();
         play.start(!reduced);
         setMode('play');

@@ -37,6 +37,15 @@ const where = (p, type) => p.evaluate((type) => {
 const posOf = (p, type, i) => p.evaluate(([t, i]) => __box.stage.items.find((x) => x.type === t && x.i === i).pos.toArray(), [type, i]);
 const dist = (a, b) => +Math.hypot(...a.map((v, k) => v - b[k])).toFixed(2);
 
+// Going to Play before the opening animation has finished must not leave the lid over the box.
+async function early() {
+  const p = await open();
+  await p.evaluate(() => scrollTo(0, document.querySelector('#play').offsetTop + 50));
+  await p.waitForFunction(() => __box.mode() === 'play');
+  await p.waitForTimeout(500);
+  log.lidGoneWhenEarly = await p.evaluate(() => !__box.stage.lid.visible);
+}
+
 async function mouse() {
   const p = await open();
   await toPlay(p);
@@ -134,7 +143,7 @@ async function sideways() {
     await p.screenshot({ path: `lab/check/land${i++}.png` });
   }
 }
-const res = await Promise.allSettled([mouse(), touch(), fallback(), posters(), sideways()]);
+const res = await Promise.allSettled([early(), mouse(), touch(), fallback(), posters(), sideways()]);
 res.forEach((r, i) => r.status === 'rejected' && (log['FAILED ' + i] = String(r.reason).slice(0, 400)));
 console.log(log);
 await b.close();
