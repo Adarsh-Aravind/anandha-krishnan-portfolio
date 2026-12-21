@@ -20,7 +20,7 @@ Live at https://adarsh-aravind.github.io/anandha-krishnan-portfolio/, served fro
 
 ## Colours
 
-The site is white and beige: page colours are in `src/beige.css`, 3D colours in `src/look.js`. Add `?look=bright` to any address to see the earlier bright version, whose page colours are at the top of `src/styles.css`.
+Page colours are at the top of `src/styles.css`, 3D colours in `src/look.js`.
 
 ## Contact form
 

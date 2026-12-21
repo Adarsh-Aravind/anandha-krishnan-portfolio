@@ -10,7 +10,7 @@ const address = (text) => text.replaceAll('{{site}}', SITE);
 
 const pages = {
   name: 'pages',
-  transformIndexHtml: (html) => ({ html: address(html), tags: [{ tag: 'script', children: read('src/look-head.js'), injectTo: 'head-prepend' }] }),
+  transformIndexHtml: address,
   generateBundle() {
     for (const fileName of ['sitemap.xml', 'llms.txt']) this.emitFile({ type: 'asset', fileName, source: address(read(`src/search/${fileName}`)) });
   },

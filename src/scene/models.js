@@ -46,7 +46,7 @@ export function smallThings() {
   const gold = { metalness: 0.25, roughness: 0.5 };
   return {
     badge: { looks: art.BADGES.map((b) => [badge, [rim, shiny({ map: art.badgeFace(b) }), rim]]) },
-    cog: { looks: [[cogGeometry(), shiny({ color: '#ffffff' })]], colors: [C.white, C.turquoise, C.orange, C.pink] },
+    cog: { looks: [[cogGeometry(), shiny({ color: '#ffffff' })]], colors: [C.white, C.flax, C.caramel, C.oat] },
     coin: { looks: [[disc(0.325, 0.062), [mat({ color: T.coinRim, ...gold }), mat({ map: art.coinFace(), ...gold }), mat({ map: art.coinFace(), ...gold })]]] },
     parcel: { looks: [[new THREE.BoxGeometry(0.42, 0.2, 0.28), mat({ map: art.parcelFace(), roughness: 0.85 })]] },
   };
@@ -66,7 +66,7 @@ export function buildTray(bump) {
   const t = trayBoxes();
   const { w, d, h } = BOX;
   const inner = mat({ color: T.lining, roughness: 0.78, bumpMap: bump, bumpScale: 0.3 });
-  const card = mat({ color: C.magenta, roughness: 0.6 });
+  const card = mat({ color: C.sand, roughness: 0.6 });
   for (const b of t.walls) add(g, new RoundedBoxGeometry(b[3] * 2, b[4] * 2, b[5] * 2, 2, 0.025), card, b[0], b[1], b[2]);
   // Lining, just inside the walls
   const lw = w - 0.21, ld = d - 0.21;
@@ -83,7 +83,7 @@ export function buildTray(bump) {
   const felt = add(g, new THREE.PlaneGeometry(lw, ld), mat({ color: T.lining, roughness: 0.85, bumpMap: bump, bumpScale: 0.3 }), 0, BOX.floor + 0.004, 0);
   felt.rotation.x = -Math.PI / 2;
   felt.castShadow = false;
-  const divMat = mat({ color: C.turmeric, roughness: 0.7 });
+  const divMat = mat({ color: C.cream, roughness: 0.7 });
   for (const b of t.dividers) add(g, new RoundedBoxGeometry(b[3] * 2, b[4] * 2, b[5] * 2, 1, 0.015), divMat, b[0], b[1], b[2]);
   // Printed outside
   const print = (ww, x, z, ry) => {
@@ -97,7 +97,7 @@ export function buildTray(bump) {
   print(d - 0.04, -w / 2 - 0.003, 0, -Math.PI / 2);
   // Platform that holds the phone up in its compartment
   const c = CELLS.phone;
-  add(g, new RoundedBoxGeometry(c.x1 - c.x0 - 0.1, 0.62, c.z1 - c.z0 - 0.08, 2, 0.04), mat({ color: C.pink, roughness: 0.8 }), (c.x0 + c.x1) / 2, 0.08 + 0.31, (c.z0 + c.z1) / 2);
+  add(g, new RoundedBoxGeometry(c.x1 - c.x0 - 0.1, 0.62, c.z1 - c.z0 - 0.08, 2, 0.04), mat({ color: C.oat, roughness: 0.8 }), (c.x0 + c.x1) / 2, 0.08 + 0.31, (c.z0 + c.z1) / 2);
   return g;
 }
 
@@ -105,8 +105,8 @@ export const LID_Y = BOX.h - 0.42;
 export function buildLid() {
   const g = new THREE.Group();
   const w = BOX.w + 0.16, d = BOX.d + 0.16, h = 0.5, t = 0.06;
-  const card = mat({ color: C.magenta, roughness: 0.55 });
-  const inside = mat({ color: C.turmeric, roughness: 0.8 });
+  const card = mat({ color: C.sand, roughness: 0.55 });
+  const inside = mat({ color: C.cream, roughness: 0.8 });
   add(g, new RoundedBoxGeometry(w, t, d, 3, 0.028), card, 0, h - t / 2, 0);
   add(g, new RoundedBoxGeometry(w, h, t, 2, 0.025), card, 0, h / 2, d / 2 - t / 2);
   add(g, new RoundedBoxGeometry(w, h, t, 2, 0.025), card, 0, h / 2, -d / 2 + t / 2);
@@ -133,7 +133,7 @@ export function pageMesh(n) {
   const kept = n <= 4;
   const edge = mat({ color: C.white, roughness: 0.9 });
   const face = mat({ map: art.pageFace(n, kept), roughness: 0.75 });
-  return new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.9, 0.016), [edge, edge, edge, edge, face, mat({ color: kept ? C.magenta : C.turquoise, roughness: 0.8 })]);
+  return new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.9, 0.016), [edge, edge, edge, edge, face, mat({ color: kept ? C.sand : C.flax, roughness: 0.8 })]);
 }
 
 export function buildPhone() {
@@ -156,7 +156,7 @@ export function buildPhone() {
   add(g, sg, mat({ map, emissiveMap: map, emissive: '#ffffff', emissiveIntensity: 0.35, roughness: 0.12 }), 0, 0, 0.0645).castShadow = false;
   add(g, new RoundedBoxGeometry(0.42, 0.42, 0.04, 4, 0.02), body, 0.2, 0.7, -0.07);
   const lens = new THREE.CylinderGeometry(0.082, 0.082, 0.04, 28).rotateX(Math.PI / 2);
-  const ring = mat({ color: C.turmeric, metalness: 0.7, roughness: 0.3 });
+  const ring = mat({ color: C.cream, metalness: 0.7, roughness: 0.3 });
   for (const [x, y] of [[0.1, 0.8], [0.1, 0.6], [0.3, 0.7]]) {
     add(g, lens, ring, x, y, -0.095);
     add(g, new THREE.CylinderGeometry(0.058, 0.058, 0.045, 24).rotateX(Math.PI / 2), glass, x, y, -0.096);
@@ -188,7 +188,7 @@ export function buildBag(bump) {
   wall(D, H, -W / 2, 0, 0, -Math.PI / 2, true);
   const base = add(g, new THREE.PlaneGeometry(W, D), kraft, 0, -H / 2 + 0.01, 0);
   base.rotation.x = -Math.PI / 2;
-  const tape = add(g, new THREE.PlaneGeometry(0.86, 0.62), mat({ map: art.label(C.magenta, T.onBox, 'bolt'), roughness: 0.6 }), 0, 0.08, D / 2 + 0.032);
+  const tape = add(g, new THREE.PlaneGeometry(0.86, 0.62), mat({ map: art.label(C.sand, T.onBox, 'bolt'), roughness: 0.6 }), 0, 0.08, D / 2 + 0.032);
   tape.castShadow = false;
   const handle = new THREE.TorusGeometry(0.24, 0.026, 8, 24, Math.PI);
   const cord = mat({ color: T.cord, roughness: 0.9 });
@@ -199,16 +199,16 @@ export function buildBag(bump) {
 
 export function buildGroceries() {
   const carton = new THREE.Group();
-  const side = mat({ map: art.label(C.white, C.leafLight, 'dots'), roughness: 0.5 });
+  const side = mat({ map: art.label(C.white, C.khaki, 'dots'), roughness: 0.5 });
   const plain = mat({ color: C.white, roughness: 0.5 });
   add(carton, new THREE.BoxGeometry(0.46, 0.74, 0.46), side, 0, -0.12, 0);
   const roof = new THREE.CylinderGeometry(0.001, 0.325, 0.2, 4, 1).rotateY(Math.PI / 4);
   add(carton, roof, plain, 0, 0.35, 0);
-  add(carton, new THREE.BoxGeometry(0.46, 0.13, 0.03), mat({ color: C.leafLight, roughness: 0.5 }), 0, 0.43, 0);
+  add(carton, new THREE.BoxGeometry(0.46, 0.13, 0.03), mat({ color: C.khaki, roughness: 0.5 }), 0, 0.43, 0);
 
   const can = new THREE.Group();
   const steel = mat({ color: '#d9dde0', metalness: 0.95, roughness: 0.25 });
-  add(can, new THREE.CylinderGeometry(0.235, 0.235, 0.56, 40, 1, true), mat({ map: art.label(C.orange, C.white, 'stripes'), roughness: 0.35 }));
+  add(can, new THREE.CylinderGeometry(0.235, 0.235, 0.56, 40, 1, true), mat({ map: art.label(C.caramel, C.white, 'stripes'), roughness: 0.35 }));
   add(can, new THREE.CylinderGeometry(0.225, 0.235, 0.035, 40), steel, 0, 0.297, 0);
   add(can, new THREE.CylinderGeometry(0.235, 0.225, 0.035, 40), steel, 0, -0.297, 0);
 
@@ -225,10 +225,10 @@ export function buildGroceries() {
   add(tomato, tg, new THREE.MeshPhysicalMaterial({ color: T.tomato, roughness: 0.28, clearcoat: 0.7 }));
   const stem = [];
   for (let i = 0; i < 5; i++) stem.push(new THREE.ConeGeometry(0.026, 0.17, 5).rotateZ(-1.45).translate(0.075, 0.15, 0).rotateY((i * Math.PI * 2) / 5));
-  add(tomato, mergeGeometries(stem), mat({ color: C.leafLight, roughness: 0.8 }));
+  add(tomato, mergeGeometries(stem), mat({ color: C.khaki, roughness: 0.8 }));
 
   const packet = new THREE.Group();
-  add(packet, new RoundedBoxGeometry(0.6, 0.84, 0.22, 3, 0.03), mat({ map: art.label(C.leaf, C.turmeric, 'dots'), roughness: 0.4 }));
+  add(packet, new RoundedBoxGeometry(0.6, 0.84, 0.22, 3, 0.03), mat({ map: art.label(C.walnut, C.cream, 'dots'), roughness: 0.4 }));
   return { carton, can, tomato, packet };
 }
 

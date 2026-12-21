@@ -50,7 +50,7 @@ const PRINTS = ['megaphone', 'chart', 'mail', 'target', 'chat', 'truck'].map((na
 // ---- box print ------------------------------------------------------------
 export function lidTop() {
   const [c, g] = canvas(2048, 1446);
-  g.fillStyle = C.magenta;
+  g.fillStyle = C.sand;
   g.fillRect(0, 0, c.width, c.height);
   const cols = 6, rows = 4;
   for (let j = 0; j < rows; j++) {
@@ -65,9 +65,9 @@ export function lidTop() {
 export function sideStrip(aspect) {
   const h = 256;
   const [c, g] = canvas(Math.round(h * aspect), h);
-  g.fillStyle = C.magenta;
+  g.fillStyle = C.sand;
   g.fillRect(0, 0, c.width, h);
-  g.fillStyle = C.turmeric;
+  g.fillStyle = C.cream;
   g.fillRect(0, h - 34, c.width, 34);
   const count = Math.round(c.width / 215);
   for (let i = 0; i < count; i++) {
@@ -82,7 +82,7 @@ export function envelopeFront() {
   const [c, g] = canvas(512, 333);
   g.fillStyle = '#ffffff';
   g.fillRect(0, 0, 512, 333);
-  g.fillStyle = C.magenta;
+  g.fillStyle = C.sand;
   g.beginPath();
   g.roundRect(400, 28, 82, 100, 6);
   g.fill();
@@ -119,8 +119,8 @@ export function envelopeBack() {
 // Slides: the page number and one simple chart shape each. The shapes carry no real figures.
 export function pageFace(n, kept) {
   const [c, g] = canvas(640, 360);
-  const pal = [C.turquoise, C.pink, C.white, C.orange];
-  const bg = kept ? C.magenta : pal[n % 4];
+  const pal = [C.flax, C.oat, C.white, C.caramel];
+  const bg = kept ? C.sand : pal[n % 4];
   const fg = kept ? T.onBox : C.ink;
   g.fillStyle = bg;
   g.fillRect(0, 0, 640, 360);
@@ -184,7 +184,7 @@ export function phoneScreen() {
     g.fillStyle = i % 2 ? T.screen.mineText : C.ink;
     for (let k = 0; k * 34 + 60 < h; k++) g.fillRect(x + 34, y + 36 + k * 34, w - (k % 2 ? 150 : 70), 13);
   });
-  g.fillStyle = C.leaf;
+  g.fillStyle = C.walnut;
   g.beginPath();
   g.roundRect(36, 890, 440, 130, 40);
   g.fill();
@@ -212,7 +212,7 @@ export function label(bg, fg, kind) {
 }
 
 // ---- small things ---------------------------------------------------------
-export const BADGES = [['megaphone', 'turmeric', 'magentaDeep'], ['chart', 'turquoise', 'ink'], ['chat', 'white', T.chatBadge], ['target', 'orange', 'white'], ['mail', 'pink', 'magentaDeep']];
+export const BADGES = [['megaphone', 'cream', 'brown'], ['chart', 'flax', 'ink'], ['chat', 'white', T.chatBadge], ['target', 'caramel', 'white'], ['mail', 'oat', 'brown']];
 export function badgeFace([name, bg, fg]) {
   const [c, g] = canvas(256, 256);
   g.fillStyle = C[bg];
