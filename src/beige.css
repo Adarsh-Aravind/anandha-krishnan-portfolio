@@ -1,4 +1,4 @@
-/* The white and beige version (?look=beige). Only colours change; layout stays in styles.css. */
+/* The colours of the site, white and beige. Layout, and the earlier bright colours, are in styles.css. */
 html[data-look='beige'] {
   --ink: #2b2118;
   --magenta: #cbb698;

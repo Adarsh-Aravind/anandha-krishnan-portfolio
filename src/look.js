@@ -1,4 +1,4 @@
-// The two looks. "bright" is the site; "beige" is the white and beige version shown by ?look=beige.
+// The two looks. "beige" is the site; "bright" is the earlier version, shown by ?look=bright.
 export const BEIGE = document.documentElement.dataset.look === 'beige';
 const pick = (bright, beige) => (BEIGE ? beige : bright);
 

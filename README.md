@@ -11,16 +11,16 @@ Built with Vite, three.js and Rapier. Every model and print is drawn in code.
 
 - **Words:** `index.html`
 - **Work samples:** put files in `public/`, then paste their paths or links into `src/links.js`. The matching words on the page become links. Empty entries stay plain text. The research paper and its certificate are in `public/research/`. Any link to a `.pdf` in this project opens in the built-in viewer (`src/viewer.js`); add `data-title` to set its heading.
-- **Colours and type:** the top of `src/styles.css`, and `src/look.js` for the 3D
+- **Type:** the top of `src/styles.css`. For colours, see below.
 - **Camera:** `SHOTS` in `src/scene/stage.js` (`wide` for desktop, `tall` for phones)
 - **How full the box is:** `COUNTS` in `src/scene/dims.js`, then `npm run pack-box`
 
 
-Live at https://adarsh-aravind.github.io/anandha-krishnan-portfolio/, served from the `gh-pages` branch, which holds the contents of `dist/`. If the address changes, update `og:url` and `og:image` in `index.html`.
+Live at https://adarsh-aravind.github.io/anandha-krishnan-portfolio/, served from the `gh-pages` branch, which holds the contents of `dist/`. If the address changes, update `SITE` in `vite.config.js`; everything else follows.
 
-## White and beige version
+## Colours
 
-Add `?look=beige` to any address to see the site in white and beige. Its page colours are in `src/beige.css` and its 3D colours in `src/look.js`, next to the live ones.
+The site is white and beige: page colours are in `src/beige.css`, 3D colours in `src/look.js`. Add `?look=bright` to any address to see the earlier bright version, whose page colours are at the top of `src/styles.css`.
 
 ## Contact form
 
@@ -30,4 +30,12 @@ Add `?look=beige` to any address to see the site in white and beige. Its page co
 
 ## Other pages
 
-`404.html` and `privacy.html` (privacy and terms) share `src/pages.css`. If the site starts collecting anything, for example through a form service, update `privacy.html` first. The folder the site is served from is set in `vite.config.js`.
+`404.html` and `privacy.html` (privacy and terms) share `src/pages.css`. If the site starts collecting anything, for example through a form service, update `privacy.html` first.
+
+## Search engines and AI assistants
+
+- The title, description, share data and the schema.org data (who Anandhan is, and the paper) are in the head of `index.html`.
+- "Quick answers" in `index.html` is the short question and answer list under Education and skills.
+- `src/search/sitemap.xml` and `src/search/llms.txt` are published at the top of the site. Change `lastmod` in the sitemap when the words change.
+- When a fact changes, change it in the page, the schema.org data and `llms.txt`. After a build, `node scripts/check-search.mjs` checks that they agree and that no phone number has been published.
+- There is no `robots.txt`: search engines only read it at the root of a domain, which this address does not control. Without one, everything may be crawled.
