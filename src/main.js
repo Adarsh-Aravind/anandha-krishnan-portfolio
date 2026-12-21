@@ -1,6 +1,7 @@
 import { LINKS } from './links.js';
 import { openPdf } from './viewer.js';
 import { reveal, revealAll } from './touches.js';
+import { GROUND } from './look.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const root = document.documentElement;
@@ -92,11 +93,6 @@ function measure() {
 }
 
 const ORDER = ['hero', 'open', 'mail', 'pages', 'bag', 'phone', 'play'];
-const PINK = ['#ff9dc4', '#7a0f42'];
-const YELLOW = ['#ffc62b', '#7d4300'];
-const LEAF = ['#0a5c3c', '#011a10'];
-// [ground, shadow] for each act
-const GROUND = { hero: PINK, open: PINK, mail: YELLOW, pages: YELLOW, bag: ['#66d9c6', '#0b4f48'], phone: PINK, play: LEAF, close: PINK };
 const NAV = { hero: '', open: 'about', mail: 'feastale', pages: 'feastale', bag: 'blinkit', phone: 'eva', play: 'play' };
 
 const mix = (a, b, k) => {

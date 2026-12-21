@@ -1,18 +1,9 @@
 // Everything printed on the box, the envelopes and the pages is drawn here.
 import * as THREE from 'three';
+import { C, T } from '../look.js';
 
-export const C = {
-  ink: '#2b0a1d',
-  magenta: '#d4145a',
-  magentaDeep: '#a30d45',
-  pink: '#ff9dc4',
-  turmeric: '#ffc62b',
-  leaf: '#0a5c3c',
-  leafLight: '#17845a',
-  turquoise: '#66d9c6',
-  white: '#fff8f2',
-  orange: '#ff7a2f',
-};
+export { C, T };
+
 const FONT = '"Anek Malayalam Variable", "Anek Malayalam", sans-serif';
 
 function canvas(w, h) {
@@ -54,7 +45,7 @@ function icon(g, name, x, y, size, color, weight = 2.6, rot = 0) {
   g.stroke(new Path2D(ICONS[name]));
   g.restore();
 }
-const PRINTS = [['megaphone', 'turmeric'], ['chart', 'white'], ['mail', 'pink'], ['target', 'turmeric'], ['chat', 'white'], ['truck', 'pink']];
+const PRINTS = ['megaphone', 'chart', 'mail', 'target', 'chat', 'truck'].map((name, i) => [name, T.prints[i % 3]]);
 
 // ---- box print ------------------------------------------------------------
 export function lidTop() {
@@ -65,7 +56,7 @@ export function lidTop() {
   for (let j = 0; j < rows; j++) {
     for (let i = 0; i < cols; i++) {
       const [name, color] = PRINTS[(i + j * 2) % PRINTS.length];
-      icon(g, name, ((i + 0.5) * c.width) / cols, ((j + 0.5) * c.height) / rows, 190, C[color], 2.8);
+      icon(g, name, ((i + 0.5) * c.width) / cols, ((j + 0.5) * c.height) / rows, 190, color, 2.8);
     }
   }
   return toTexture(c);
@@ -81,7 +72,7 @@ export function sideStrip(aspect) {
   const count = Math.round(c.width / 215);
   for (let i = 0; i < count; i++) {
     const [name, color] = PRINTS[i % PRINTS.length];
-    icon(g, name, (i + 0.5) * (c.width / count), 112, 124, C[color], 2.8);
+    icon(g, name, (i + 0.5) * (c.width / count), 112, 124, color, 2.8);
   }
   return toTexture(c);
 }
@@ -95,7 +86,7 @@ export function envelopeFront() {
   g.beginPath();
   g.roundRect(400, 28, 82, 100, 6);
   g.fill();
-  icon(g, 'megaphone', 441, 78, 62, C.turmeric, 3);
+  icon(g, 'megaphone', 441, 78, 62, T.onBox, 3);
   g.fillStyle = C.ink;
   [[190, 178, 190], [190, 210, 230], [190, 242, 140]].forEach(([x, y, w]) => {
     g.beginPath();
@@ -130,7 +121,7 @@ export function pageFace(n, kept) {
   const [c, g] = canvas(640, 360);
   const pal = [C.turquoise, C.pink, C.white, C.orange];
   const bg = kept ? C.magenta : pal[n % 4];
-  const fg = kept ? C.turmeric : C.ink;
+  const fg = kept ? T.onBox : C.ink;
   g.fillStyle = bg;
   g.fillRect(0, 0, 640, 360);
   g.fillStyle = g.strokeStyle = fg;
@@ -176,21 +167,21 @@ export function pageFace(n, kept) {
 
 export function phoneScreen() {
   const [c, g] = canvas(512, 1080);
-  g.fillStyle = C.turmeric;
+  g.fillStyle = T.screen.bg;
   g.fillRect(0, 0, 512, 1080);
-  g.fillStyle = C.magenta;
+  g.fillStyle = T.screen.head;
   g.fillRect(0, 0, 512, 190);
   g.fillStyle = C.ink;
   g.beginPath();
   g.roundRect(196, 26, 120, 34, 17);
   g.fill();
   // A conversation that ends in a sale
-  [[36, 250, 330, 120, C.white], [146, 400, 330, 90, C.magenta], [36, 520, 270, 90, C.white], [146, 640, 330, 150, C.magenta]].forEach(([x, y, w, h, col], i) => {
+  [[36, 250, 330, 120, C.white], [146, 400, 330, 90, T.screen.mine], [36, 520, 270, 90, C.white], [146, 640, 330, 150, T.screen.mine]].forEach(([x, y, w, h, col], i) => {
     g.fillStyle = col;
     g.beginPath();
     g.roundRect(x, y, w, h, 34);
     g.fill();
-    g.fillStyle = i % 2 ? C.pink : C.ink;
+    g.fillStyle = i % 2 ? T.screen.mineText : C.ink;
     for (let k = 0; k * 34 + 60 < h; k++) g.fillRect(x + 34, y + 36 + k * 34, w - (k % 2 ? 150 : 70), 13);
   });
   g.fillStyle = C.leaf;
@@ -221,7 +212,7 @@ export function label(bg, fg, kind) {
 }
 
 // ---- small things ---------------------------------------------------------
-export const BADGES = [['megaphone', 'turmeric', 'magentaDeep'], ['chart', 'turquoise', 'ink'], ['chat', 'white', 'magenta'], ['target', 'orange', 'white'], ['mail', 'pink', 'magentaDeep']];
+export const BADGES = [['megaphone', 'turmeric', 'magentaDeep'], ['chart', 'turquoise', 'ink'], ['chat', 'white', T.chatBadge], ['target', 'orange', 'white'], ['mail', 'pink', 'magentaDeep']];
 export function badgeFace([name, bg, fg]) {
   const [c, g] = canvas(256, 256);
   g.fillStyle = C[bg];
@@ -232,23 +223,23 @@ export function badgeFace([name, bg, fg]) {
 
 export function coinFace() {
   const [c, g] = canvas(256, 256);
-  g.fillStyle = '#f2b01e';
+  g.fillStyle = T.coin;
   g.fillRect(0, 0, 256, 256);
-  g.strokeStyle = '#a86a06';
+  g.strokeStyle = T.coinInk;
   g.lineWidth = 9;
   g.beginPath();
   g.arc(128, 128, 106, 0, 7);
   g.stroke();
-  icon(g, 'rupee', 128, 128, 142, '#a86a06', 3.6);
+  icon(g, 'rupee', 128, 128, 142, T.coinInk, 3.6);
   return toTexture(c);
 }
 
 // Brown card with a strip of tape
 export function parcelFace() {
   const [c, g] = canvas(128, 128);
-  g.fillStyle = '#c98f55';
+  g.fillStyle = T.kraft;
   g.fillRect(0, 0, 128, 128);
-  g.fillStyle = C.turquoise;
+  g.fillStyle = T.tape;
   g.fillRect(48, 0, 32, 128);
   return toTexture(c);
 }

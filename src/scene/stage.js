@@ -5,6 +5,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import * as art from './art.js';
 import * as M from './models.js';
 import { BOX, CELLS, COUNTS } from './dims.js';
+import { T } from '../look.js';
 import packed from './packed.json';
 
 const { smoothstep, clamp, lerp } = THREE.MathUtils;
@@ -83,7 +84,7 @@ export class Stage {
     sun.shadow.normalBias = 0.02;
     sun.shadow.radius = 5;
     this.scene.add(sun);
-    const fill = new THREE.DirectionalLight('#ffd9ea', 0.7);
+    const fill = new THREE.DirectionalLight(T.fill, 0.7);
     fill.position.set(8, 5, 6);
     this.scene.add(fill);
 
@@ -133,7 +134,7 @@ export class Stage {
     const cell = CELLS.mail;
     const envMesh = M.envelopeMesh(COUNTS.envelope);
     const pushEnv = instanced(envMesh);
-    const tints = ['#ffffff', '#ffd9e8', '#ffe7a6'].map((c) => new THREE.Color(c));
+    const tints = T.envelopes.map((c) => new THREE.Color(c));
     for (let i = 0; i < COUNTS.envelope; i++) {
       const lean = 0.1 + ((i * 7) % 5) * 0.012;
       pushEnv(i, {
