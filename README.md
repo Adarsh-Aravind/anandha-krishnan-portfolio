@@ -39,3 +39,4 @@ Page colours are at the top of `src/styles.css`, 3D colours in `src/look.js`.
 - `src/search/sitemap.xml` and `src/search/llms.txt` are published at the top of the site. Change `lastmod` in the sitemap when the words change.
 - When a fact changes, change it in the page, the schema.org data and `llms.txt`. After a build, `node scripts/check-search.mjs` checks that they agree and that no phone number has been published.
 - There is no `robots.txt`: search engines only read it at the root of a domain, which this address does not control. Without one, everything may be crawled.
+- The tab and home-screen icons are drawn from `public/favicon.svg`. After changing it, run `node scripts/icons.mjs`.

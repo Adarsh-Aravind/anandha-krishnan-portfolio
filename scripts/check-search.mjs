@@ -28,6 +28,13 @@ for (const u of [...urls, ...[...llms.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1
   const f = u.slice(site.length) || 'index.html';
   ok(live ? (await fetch(live + f, { method: 'HEAD' })).ok : fs.existsSync(path.join('dist', f)), `missing: ${u}`);
 }
+for (const [n, t] of Object.entries({ home, privacy, lost })) {
+  for (const p of ['og:title', 'og:image'].filter(() => n !== 'lost')) ok(t.includes(`property="${p}"`), `${n}: no ${p}`);
+  for (const [, href] of t.matchAll(/<link rel="(?:icon|apple-touch-icon|manifest)" href="([^"]+)"/g)) {
+    const f = href.slice(new URL(site).pathname.length);
+    ok(live ? (await fetch(live + f, { method: 'HEAD' })).ok : fs.existsSync(path.join('dist', f)), `${n}: missing icon ${href}`);
+  }
+}
 for (const [n, t] of Object.entries({ home, privacy, lost, map, llms })) {
   ok(!t.includes('{{'), `${n}: unfilled address`);
   ok(!/(?<![\w.-])(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?![\w.-])|href="tel:|"telephone"/.test(t), `${n}: looks like a phone number`);
